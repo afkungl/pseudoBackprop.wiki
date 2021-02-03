@@ -6,6 +6,6 @@ The project consists of two git repositories.
 For the sake of simplicity the documentation is only in this single wiki.
 
 Structure:
-- Getting started describes the installation and rapidly starting experiments
+- [Getting started](https://github.com/afkungl/pseudoBackprop/wiki/Getting-Started) describes the installation and rapidly starting experiments
 - User Manual describes the options for the single experiments as they are exposed to the user
 - [Maintenance Manual](https://github.com/afkungl/pseudoBackprop/wiki/Maintenance-Manual) describes the structure of the code and the workflow of the development
