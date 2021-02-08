@@ -1,0 +1,1 @@
+The user Manual describes the usage of the user-facing functionalities of the project.
