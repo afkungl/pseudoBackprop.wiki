@@ -17,6 +17,8 @@ cd exp_pseudo_backprop
 pip install .
 ```
 
+For more information on the functionalities see [User Manual](https://github.com/afkungl/pseudoBackprop/wiki/User-Manual)
+
 ## Tests
 For checking the installation, run the tests.
 In pseudoBackprop:
