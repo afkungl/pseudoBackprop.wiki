@@ -26,7 +26,8 @@ nosetests
 ```
 The exp_pseudo_backprop repository does not have (yet) any tests
 
-# Running the first experiment
+# Running the first experiments
+## Single shot experiments
 A single shot experiment running vanialla backpropagation, feedback alignment, pseudo-backpropagation and generalized pseudo backpropagation is found in the pseudoBackprop projects.
 To run it:
 ```bash
@@ -34,3 +35,27 @@ cd pseudoBackprop/examples/single_shot
 python run_complete.py
 ```
 The run will train and test the four cases on the mnist dataset. It will produce four folders with data: `model_bp`, `model_fa`, `model_pseudo` and `model_gen_pseudo`, further several log files, finally a `results.png` file containing a comparison of the loss and learning rates during learning.
+## Several repetitions
+In the exp_pseudo_backprop project there is an example for making several repetitions of the same experiment, and functionalities to execute it on the own machine or using slurm scripts.
+For the example go to:
+```bash
+cd exp_pseudo_backprop/examples/repetitions
+```
+In the folder the `readme.md` contains the instructions for running the experiments. On a cluster the stages should be carried out on the frontend, the single jobs are then sent to the nodes. In the case of a single machine, the single jobs are spwande as subprocesses. The stages are separated from each other to simplify testing.
+**Setup** creates the foldert structure. This is fast and only uses the frontend:
+```bash
+python -m exp_pseudo_backprop.multiple_exps --command setup 
+```
+**Run** the experiments carries out the simulations. This sends the jobs to the nodes and it can take a long time:
+```bash
+python -m exp_pseudo_backprop.multiple_exps --command run
+```
+**Gather** unifies the results from the single jobs into a more convenient format for plotting and transfer to other media:
+```bash
+python -m exp_pseudo_backprop.multiple_exps --command gather
+```
+**Plot** creates the report plots:
+```bash
+python -m exp_pseudo_backprop.multiple_exps --command plot
+```
+Carrying out all the experiments will produce the results `res_bp.npz`, `res_fa.npz`, `res_gen_pseudo.npz` and `res_pseudo.npz`. Further, it produces the output plots `exp_results_median.png` and `exp_results_lines.png`.
