@@ -17,7 +17,6 @@ cd exp_pseudo_backprop
 pip install .
 ```
 
-For more information on the functionalities see [User Manual](https://github.com/afkungl/pseudoBackprop/wiki/User-Manual)
 
 ## Tests
 For checking the installation, run the tests.
@@ -61,3 +60,5 @@ python -m exp_pseudo_backprop.multiple_exps --command gather
 python -m exp_pseudo_backprop.multiple_exps --command plot
 ```
 Carrying out all the experiments will produce the results `res_bp.npz`, `res_fa.npz`, `res_gen_pseudo.npz` and `res_pseudo.npz`. Further, it produces the output plots `exp_results_median.png` and `exp_results_lines.png`.
+
+For more information on the functionalities see [User Manual](https://github.com/afkungl/pseudoBackprop/wiki/User-Manual).
