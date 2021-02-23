@@ -27,6 +27,28 @@ nosetests
 ```
 The exp_pseudo_backprop repository does not have (yet) any tests
 
+## Installation on the CSCS cluster
+
+Starting from a fresh bash. First install the Pytorch on the CSCS cluster following the tutorial.
+Set up a new environment and activate it:
+```bash
+python -m venv --system-site-packages myvenv
+source ./myvenv/bin/activate
+```
+Then clone and install the repositories as above:
+```bash
+git clone git@github.com:afkungl/pseudoBackprop.git
+cd pseudoBackprop
+pip install .
+```
+and similarly
+```bash
+git clone git@github.com:afkungl/exp_pseudo_backprop.git
+cd exp_pseudo_backprop
+pip install .
+```
+
+
 # Running the first experiments
 ## Single shot experiments
 A single shot experiment running vanialla backpropagation, feedback alignment, pseudo-backpropagation and generalized pseudo backpropagation is found in the pseudoBackprop projects.
