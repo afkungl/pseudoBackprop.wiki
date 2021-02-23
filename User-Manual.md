@@ -14,3 +14,48 @@ Command for testing:
 ```bash
 python -m pseudo_backprop.experiments.test_mnist --params model_config.json
 ```
+
+An example for the _model_config.json_ file is:
+```json
+{
+    "batch_size": 20,
+    "layers": [784, 1000, 1000, 10],
+    "epochs": 120,
+    "model_folder": "model_gen_pseudo",
+    "model_type": "gen_pseudo",
+    "learning_rate": 0.00005,
+    "momentum": 0.0,
+    "weight_decay": 0.0,
+    "random_seed": 456732,
+    "pinverse_recalc": 500,
+    "gen_samples": 60000,
+    "dataset": "mnist",
+    "dataset_path": "../../../../dataset/mnist"
+}
+```
+
+| Entry        | Type           | Meaning  |
+| :------------- |:-------------| -----:|
+|batch\_size|number| size of minibatch; number of examples used per iteration|
+|layers|list of integers|Number of neurons in the layers. The first layer is the input.|
+|epochs|integer|Length of training. One epoch is one training on the whole training set|
+|model\_folder|str, relative path|folder to create the output to|
+|model\_type|string|The used model. See explanation below.|
+|learning\_rate|float|the learning rate|
+|momentum|float|the momentum term in the pytorch sgd grad descent optimization|
+|weight\_decay|float|weight decay term with L2 regularization|
+|random\_seed|int|Random number seed to be set|
+|pinverse\_recalc|int|After how many iterations will be the (generalized) pseudoinverse recalculated|
+|gen\_samples|integer|how many examples are used for calculating the generalized pseudo-inverse|
+|dataset|string|Dataset to be used: mnist or cifar10|
+|dataset\_path|string, relative path|path to the dataset, if not found it will be downloaded|
+
+The potential entries for the model\_type are:
+- __backprop__: the standard backpropagation algorithm.
+- __fa__ : feedback alignment following to Lillicrap et al. (2016). The backward weights are drawn from the same probability distribution as the forward weights.
+- __pseudo_backprop__ : Pseudobackprop algorithm. The backward weights are set as the Moore-Penrose Pseudoinverse.
+- __gen_pseudo__ : Generalized pseudobackprop algorithm. The backward weights are set as the generalized pseudoinverse of the forward weights.
+
+The pinverse\_recalc is only applicable for the pseudo backrpop and the generalized pseudobackprop algorithm, otherwise they are ignored.
+The gen\_samples is only applicable for the generalized pseudoinverse algorithm, otherwise it is ignored.
+
