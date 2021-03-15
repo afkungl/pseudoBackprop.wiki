@@ -84,3 +84,28 @@ python -m exp_pseudo_backprop.multiple_exps --command plot
 Carrying out all the experiments will produce the results `res_bp.npz`, `res_fa.npz`, `res_gen_pseudo.npz` and `res_pseudo.npz`. Further, it produces the output plots `exp_results_median.png` and `exp_results_lines.png`.
 
 For more information on the functionalities see [User Manual](https://github.com/afkungl/pseudoBackprop/wiki/User-Manual).
+
+## Running a experiments on the CSCS
+
+After installation, go to the example:
+```bash
+cd exp_pseudo_backprop/examples/cscs_job
+```
+The simulation can be run analog as directly on the computer:
+**Setup** creates the foldert structure. This is fast and only uses the frontend:
+```bash
+python -m exp_pseudo_backprop.multiple_exps --command setup 
+```
+**Run** the experiments carries out the simulations. This sends the jobs to the nodes and it can take a long time:
+```bash
+python -m exp_pseudo_backprop.multiple_exps --command run
+```
+**Gather** unifies the results from the single jobs into a more convenient format for plotting and transfer to other media:
+```bash
+python -m exp_pseudo_backprop.multiple_exps --command gather
+```
+**Plot** creates the report plots:
+```bash
+python -m exp_pseudo_backprop.multiple_exps --command plot
+```
+
