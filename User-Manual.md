@@ -1,6 +1,6 @@
 The user Manual describes the usage of the user-facing functionalities of the project.
 
-# Training and testing a single setup on the MNIST dataset
+## Training and testing a single setup on the MNIST dataset
 
 The training takes the configurations from the specified json file and trains a single model on the MNIST dataset. The in-between results are saved for further testing
 
@@ -59,3 +59,28 @@ The potential entries for the model\_type are:
 The pinverse\_recalc is only applicable for the pseudo backrpop and the generalized pseudobackprop algorithm, otherwise they are ignored.
 The gen\_samples is only applicable for the generalized pseudoinverse algorithm, otherwise it is ignored.
 
+## Settings for the repeated experiments
+
+An example for the `master/exp_control.json` is:
+```json
+{
+    "random_seed": 229892,
+    "seed_start": 452391,
+    "repetitions": 10,
+    "simulator": "css",
+    "test_per_images": 60000
+}
+```json
+
+The parameters are:
+| Entry        | Type           | Meaning  |
+| :------------- |:-------------| -----:|
+|random\_seed|number| random seed for generating the random seeds of the single repetitions|
+|seed_start|number| Starting point for the seed of the single repetitions. Random numbers are added to this to generate the further seeds.|
+|repetitions|integer|Length of training. One epoch is one training on the whole training set|
+|simulator|string|name of the simulator. See below|
+|test_per_images|number|Sets how often the tests will be executed after the training has finished. E.g. here after every 60000 images|
+
+The potential `simulator` parameters are:
+- direct: The simulation is started in the same environment as a subprocess as the outer command
+- css: The simulations is started using the `master/slurm_script.sh` as a starting slurm script
