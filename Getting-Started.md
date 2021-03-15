@@ -81,7 +81,7 @@ python -m exp_pseudo_backprop.multiple_exps --command gather
 ```bash
 python -m exp_pseudo_backprop.multiple_exps --command plot
 ```
-Carrying out all the experiments will produce the results `res_bp.npz`, `res_fa.npz`, `res_gen_pseudo.npz` and `res_pseudo.npz`. Further, it produces the output plots `exp_results_median.png` and `exp_results_lines.png`.
+The simulations expect a `master` folder and a parameter files in the master folder: `params_fa.json`, `params_gen_pseudo.json`, `params_pseudo_backprop.json` and `params_vbp.json`. The exact names are expected. Further an `exp_control.json` file is required in the `master` folder that describes the metaparameters of the parametersweep. Carrying out all the experiments will produce the results `res_bp.npz`, `res_fa.npz`, `res_gen_pseudo.npz` and `res_pseudo.npz`. Further, it produces the output plots `exp_results_median.png` and `exp_results_lines.png`.
 
 For more information on the functionalities see [User Manual](https://github.com/afkungl/pseudoBackprop/wiki/User-Manual).
 
