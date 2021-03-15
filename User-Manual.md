@@ -70,7 +70,7 @@ An example for the `master/exp_control.json` is:
     "simulator": "css",
     "test_per_images": 60000
 }
-```json
+```
 
 The parameters are:
 | Entry        | Type           | Meaning  |
